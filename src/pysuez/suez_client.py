@@ -108,6 +108,11 @@ class SuezClient:
             _LOGGER.debug("Closing suez session")
             try:
                 await self._logout()
+            except PySuezError:
+                _LOGGER.warning(
+                    "Could not log out from suez, closing the session anyway",
+                    exc_info=True,
+                )
             finally:
                 await self._session.close()
 
